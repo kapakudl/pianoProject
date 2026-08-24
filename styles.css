@@ -1,0 +1,100 @@
+/* CSS reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Style the body */
+body {
+  background-color: #FFFDD0;
+  margin: 2rem;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Style the piano to use flex box */
+.piano {
+  display: flex;
+  border: 3px solid #333;
+
+  box-shadow:
+    0 10px 18px rgba(0, 0, 0, 0.3);
+}
+
+.key {
+  height: calc(var(--width) * 4);
+  width: var(--width);
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+
+  padding-bottom: 2rem;
+
+  font-family: Arial, sans-serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+
+  user-select: none;
+
+  transition:
+    background-color 0.08s,
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+
+.white {
+  --width: 100px;
+
+  background-color: white;
+  border: 3px solid #333;
+
+  box-shadow:
+    inset 3px 0 4px rgba(0, 0, 0, 0.15),
+    inset -3px 0 4px rgba(0, 0, 0, 0.15),
+    inset 0 -8px 8px rgba(0, 0, 0, 0.25),
+    inset 0 4px 4px rgba(255, 255, 255, 0.9);
+}
+
+.black {
+  --width: 60px;
+
+  background-color: black;
+  color: white;
+
+  margin-left: calc(var(--width) / -2);
+  margin-right: calc(var(--width) / -2);
+
+  z-index: 2;
+
+  border: 2px solid #111;
+
+  box-shadow:
+    inset 3px 0 3px rgba(255, 255, 255, 0.15),
+    inset -3px 0 3px rgba(255, 255, 255, 0.08),
+    inset 0 -8px 6px rgba(255, 255, 255, 0.08),
+    0 6px 7px rgba(0, 0, 0, 0.45);
+}
+
+/* Key pressed */
+.white.active {
+  background-color: #ccc;
+
+  transform: translateY(2px);
+
+  box-shadow:
+    inset 0 5px 8px rgba(0, 0, 0, 0.35);
+}
+
+.black.active {
+  background-color: #333;
+
+  transform: translateY(4px);
+
+  box-shadow:
+    inset 0 5px 8px rgba(0, 0, 0, 0.7),
+    0 2px 3px rgba(0, 0, 0, 0.4);
+}
