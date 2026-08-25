@@ -1,11 +1,8 @@
-/* CSS reset */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
-
-/* Style the body */
 body {
   background-color: #FFFDD0;
   margin: 2rem;
@@ -14,8 +11,6 @@ body {
   justify-content: center;
   align-items: center;
 }
-
-/* Style the piano to use flex box */
 .piano {
   display: flex;
   border: 3px solid #333;

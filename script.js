@@ -13,14 +13,14 @@ function playNote(key) {
     key.classList.remove('active');
   });
 }
-const WHITE_KEYS = ['z', 'x', 'c', 'v', 'b', 'n', 'm'];
-const BLACK_KEYS = ['s', 'd', 'g', 'h', 'j'];
+const WHITE_KEYS=['z', 'x', 'c', 'v', 'b', 'n', 'm'];
+const BLACK_KEYS=['s', 'd', 'g', 'h', 'j'];
 
-const whiteKeys = document.querySelectorAll('.key.white');
-const blackKeys = document.querySelectorAll('.key.black');
+const whiteKeys=document.querySelectorAll('.key.white');
+const blackKeys=document.querySelectorAll('.key.black');
 
-document.addEventListener('keydown', (e) => {
-  if (e.repeat) {
+document.addEventListener('keydown',(e)=>{
+  if(e.repeat){
     return;
   }
 
@@ -29,11 +29,11 @@ document.addEventListener('keydown', (e) => {
   const whiteKeyIndex = WHITE_KEYS.indexOf(key);
   const blackKeyIndex = BLACK_KEYS.indexOf(key);
 
-  if (whiteKeyIndex > -1) {
+  if(whiteKeyIndex > -1){
     playNote(whiteKeys[whiteKeyIndex]);
   }
 
-  if (blackKeyIndex > -1) {
+  if(blackKeyIndex > -1){
     playNote(blackKeys[blackKeyIndex]);
   }
 });
@@ -46,13 +46,13 @@ const SONGS={
     'E', 'D', 'D'
   ],
 }
-function playSong(song) {
+function playSong(song){
   let index = 0;
 
-  const interval = setInterval(() => {
-    const note = song[index];
+  const interval=setInterval(()=>{
+    const note=song[index];
 
-    const key = document.querySelector(
+    const key=document.querySelector(
       `[data-note="${note}"]`
     );
     playNote(key);
@@ -61,20 +61,20 @@ function playSong(song) {
     }, 300);
 
     index++;
-    if (index >= song.length) {
+    if(index >= song.length){
       clearInterval(interval);
     }
 
   }, 500);
 }
-if (note !== null) {
+if(note !== null){
   const key = document.querySelector(
     `[data-note="${note}"]`
   );
 
   playNote(key);
 
-  setTimeout(() => {
+  setTimeout(()=>{
     key.classList.remove('active');
   }, duration * 0.8);
 }
