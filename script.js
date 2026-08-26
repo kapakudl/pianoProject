@@ -24,16 +24,12 @@ function playNote(key) {
     const noteAudio = document.getElementById(
         key.dataset.note
     );
-
-    // Restart sound if key is pressed again
     noteAudio.currentTime = 0;
 
     noteAudio.play();
 
     // Show key as pressed
     key.classList.add('active');
-
-    // Remove pressed effect after a short time
     setTimeout(() => {
         key.classList.remove('active');
     }, 300);
@@ -79,7 +75,7 @@ document.addEventListener('keydown', (e) => {
     const blackKeyIndex = BLACK_KEYS.indexOf(key);
 
 
-    // White key pressed
+
     if (whiteKeyIndex > -1) {
 
         playNote(
@@ -89,7 +85,6 @@ document.addEventListener('keydown', (e) => {
     }
 
 
-    // Black key pressed
     if (blackKeyIndex > -1) {
 
         playNote(
@@ -100,10 +95,8 @@ document.addEventListener('keydown', (e) => {
 
 });
 
+// Song
 
-// -----------------------
-// Songs
-// -----------------------
 
 const SONGS = {
 
@@ -132,11 +125,6 @@ const SONGS = {
 
 };
 
-
-// -----------------------
-// Automatically Play Song
-// -----------------------
-
 function playSong(song) {
 
     let index = 0;
@@ -153,7 +141,6 @@ function playSong(song) {
 
         index++;
 
-        // Stop after final note
         if (index >= song.length) {
             clearInterval(interval);
         }
