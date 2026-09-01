@@ -1,1 +1,2 @@
 ChatGPT was used to mainly clean /fix syntax with a basic prompt "I'm going to give you an HTML, CSS, and JS file, I need you to clean up syntax"
+Blah this is for teaching
